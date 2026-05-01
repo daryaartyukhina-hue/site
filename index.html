@@ -1,0 +1,1615 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Север-Метрополь — Легендарные кондитерские Санкт-Петербурга</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=Montserrat:wght@300;400;500;600;700&display=swap');
+
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E8D5A3;
+    --gold-dark: #8B6914;
+    --cream: #FFF8F0;
+    --cream-dark: #F5E6D0;
+    --brown: #3E2723;
+    --brown-light: #5D4037;
+    --brown-medium: #4E342E;
+    --chocolate: #2C1810;
+    --white: #FFFFFF;
+    --pink: #F8E8E0;
+    --rose: #D4A0A0;
+    --accent: #B8860B;
+  }
+
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: 'Montserrat', sans-serif;
+    background: var(--cream);
+    color: var(--brown);
+    overflow-x: hidden;
+  }
+
+  /* ===== PRELOADER / DECORATIVE ===== */
+  .decorative-line {
+    width: 80px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    margin: 20px auto;
+  }
+
+  /* ===== NAVIGATION ===== */
+  nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    background: rgba(62, 39, 35, 0.95);
+    backdrop-filter: blur(20px);
+    padding: 0 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 70px;
+    border-bottom: 1px solid rgba(201, 168, 76, 0.3);
+  }
+
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    color: var(--gold);
+    font-size: 1.4rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  .nav-logo span {
+    color: var(--gold-light);
+    font-weight: 400;
+    font-style: italic;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 30px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: var(--cream-dark);
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 400;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    position: relative;
+    padding: 5px 0;
+    transition: color 0.3s;
+  }
+
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 1px;
+    background: var(--gold);
+    transition: width 0.4s ease;
+  }
+
+  .nav-links a:hover {
+    color: var(--gold);
+  }
+
+  .nav-links a:hover::after {
+    width: 100%;
+  }
+
+  /* ===== HERO SECTION ===== */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    background:
+      radial-gradient(ellipse at 20% 50%, rgba(201, 168, 76, 0.08) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 50%, rgba(139, 105, 20, 0.06) 0%, transparent 50%),
+      linear-gradient(180deg, var(--chocolate) 0%, var(--brown) 40%, var(--brown-medium) 100%);
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background:
+      repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 100px,
+        rgba(201, 168, 76, 0.03) 100px,
+        rgba(201, 168, 76, 0.03) 101px
+      ),
+      repeating-linear-gradient(
+        90deg,
+        transparent,
+        transparent 100px,
+        rgba(201, 168, 76, 0.03) 100px,
+        rgba(201, 168, 76, 0.03) 101px
+      );
+  }
+
+  .hero-particles {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+  }
+
+  .particle {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    background: var(--gold);
+    border-radius: 50%;
+    opacity: 0;
+    animation: floatParticle 8s infinite;
+  }
+
+  .particle:nth-child(1) { left: 10%; animation-delay: 0s; animation-duration: 7s; }
+  .particle:nth-child(2) { left: 20%; animation-delay: 1s; animation-duration: 9s; }
+  .particle:nth-child(3) { left: 35%; animation-delay: 2s; animation-duration: 6s; }
+  .particle:nth-child(4) { left: 50%; animation-delay: 0.5s; animation-duration: 8s; }
+  .particle:nth-child(5) { left: 65%; animation-delay: 3s; animation-duration: 10s; }
+  .particle:nth-child(6) { left: 75%; animation-delay: 1.5s; animation-duration: 7s; }
+  .particle:nth-child(7) { left: 85%; animation-delay: 2.5s; animation-duration: 9s; }
+  .particle:nth-child(8) { left: 90%; animation-delay: 0.8s; animation-duration: 6s; }
+
+  @keyframes floatParticle {
+    0% { transform: translateY(100vh) scale(0); opacity: 0; }
+    10% { opacity: 0.6; }
+    90% { opacity: 0.6; }
+    100% { transform: translateY(-10vh) scale(1); opacity: 0; }
+  }
+
+  .hero-content {
+    text-align: center;
+    z-index: 2;
+    padding: 20px;
+    max-width: 900px;
+  }
+
+  .hero-badge {
+    display: inline-block;
+    border: 1px solid var(--gold);
+    padding: 8px 25px;
+    font-size: 0.75rem;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 30px;
+    animation: fadeInDown 1s ease 0.3s both;
+  }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 7vw, 6rem);
+    font-weight: 900;
+    color: var(--cream);
+    line-height: 1.1;
+    margin-bottom: 10px;
+    animation: fadeInUp 1s ease 0.5s both;
+  }
+
+  .hero-title .accent {
+    color: var(--gold);
+    font-style: italic;
+    font-weight: 700;
+  }
+
+  .hero-subtitle {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.2rem, 2.5vw, 1.8rem);
+    color: var(--gold-light);
+    font-weight: 300;
+    font-style: italic;
+    margin-bottom: 15px;
+    animation: fadeInUp 1s ease 0.7s both;
+  }
+
+  .hero-desc {
+    font-size: 0.95rem;
+    color: rgba(255, 248, 240, 0.7);
+    line-height: 1.8;
+    max-width: 600px;
+    margin: 0 auto 40px;
+    font-weight: 300;
+    animation: fadeInUp 1s ease 0.9s both;
+  }
+
+  .hero-buttons {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+    animation: fadeInUp 1s ease 1.1s both;
+  }
+
+  .btn-primary {
+    display: inline-block;
+    padding: 16px 40px;
+    background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+    color: var(--chocolate);
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    border: none;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 30px rgba(201, 168, 76, 0.3);
+  }
+
+  .btn-primary::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+    animation: shimmer 3s infinite;
+  }
+
+  @keyframes shimmer {
+    0% { left: -100%; }
+    100% { left: 100%; }
+  }
+
+  .btn-outline {
+    display: inline-block;
+    padding: 16px 40px;
+    background: transparent;
+    color: var(--gold);
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    border: 1px solid var(--gold);
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+
+  .btn-outline:hover {
+    background: var(--gold);
+    color: var(--chocolate);
+  }
+
+  .hero-scroll {
+    position: absolute;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 2;
+    animation: bounce 2s infinite;
+  }
+
+  .hero-scroll-line {
+    width: 1px;
+    height: 60px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+    margin: 0 auto;
+  }
+
+  @keyframes bounce {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(10px); }
+  }
+
+  /* ===== SECTION COMMON ===== */
+  section {
+    padding: 100px 40px;
+  }
+
+  .section-label {
+    font-size: 0.75rem;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 600;
+    text-align: center;
+    margin-bottom: 15px;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    font-weight: 700;
+    text-align: center;
+    color: var(--brown);
+    margin-bottom: 15px;
+    line-height: 1.2;
+  }
+
+  .section-title .accent {
+    color: var(--gold-dark);
+    font-style: italic;
+  }
+
+  .section-subtitle {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    text-align: center;
+    color: var(--brown-light);
+    max-width: 600px;
+    margin: 0 auto 60px;
+    line-height: 1.7;
+    font-weight: 300;
+  }
+
+  /* ===== ABOUT / HISTORY ===== */
+  .about {
+    background: var(--cream);
+    position: relative;
+  }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    max-width: 1200px;
+    margin: 0 auto;
+    align-items: center;
+  }
+
+  .about-image {
+    position: relative;
+    height: 500px;
+    background:
+      linear-gradient(135deg, var(--brown) 0%, var(--chocolate) 100%);
+    overflow: hidden;
+  }
+
+  .about-image::before {
+    content: '🎂';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 8rem;
+    opacity: 0.15;
+  }
+
+  .about-image-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 30px;
+    background: linear-gradient(to top, rgba(44, 24, 16, 0.9), transparent);
+  }
+
+  .about-image-text {
+    font-family: 'Playfair Display', serif;
+    color: var(--gold);
+    font-size: 3rem;
+    font-weight: 900;
+    line-height: 1;
+  }
+
+  .about-image-text small {
+    display: block;
+    font-size: 0.9rem;
+    font-weight: 400;
+    font-style: italic;
+    color: var(--gold-light);
+    margin-top: 5px;
+    letter-spacing: 2px;
+  }
+
+  .about-image-frame {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    right: 15px;
+    bottom: 15px;
+    border: 1px solid rgba(201, 168, 76, 0.3);
+  }
+
+  .about-text h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    color: var(--brown);
+    margin-bottom: 20px;
+    line-height: 1.3;
+  }
+
+  .about-text h3 .accent {
+    color: var(--gold-dark);
+    font-style: italic;
+  }
+
+  .about-text p {
+    font-size: 0.95rem;
+    line-height: 1.9;
+    color: var(--brown-light);
+    margin-bottom: 20px;
+    font-weight: 300;
+  }
+
+  .about-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-top: 30px;
+    padding-top: 30px;
+    border-top: 1px solid var(--cream-dark);
+  }
+
+  .stat-item {
+    text-align: center;
+  }
+
+  .stat-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    font-weight: 900;
+    color: var(--gold-dark);
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-size: 0.75rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--brown-light);
+    margin-top: 8px;
+    font-weight: 500;
+  }
+
+  /* ===== TIMELINE ===== */
+  .timeline-section {
+    background:
+      linear-gradient(180deg, var(--cream-dark) 0%, var(--cream) 100%);
+  }
+
+  .timeline {
+    max-width: 800px;
+    margin: 0 auto;
+    position: relative;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: linear-gradient(to bottom, transparent, var(--gold), var(--gold), transparent);
+    transform: translateX(-50%);
+  }
+
+  .timeline-item {
+    display: flex;
+    align-items: center;
+    margin-bottom: 50px;
+    position: relative;
+  }
+
+  .timeline-item:nth-child(odd) {
+    flex-direction: row;
+  }
+
+  .timeline-item:nth-child(even) {
+    flex-direction: row-reverse;
+  }
+
+  .timeline-content {
+    width: 45%;
+    padding: 25px 30px;
+    background: var(--white);
+    border: 1px solid rgba(201, 168, 76, 0.2);
+    position: relative;
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+
+  .timeline-content:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 30px rgba(62, 39, 35, 0.08);
+  }
+
+  .timeline-year {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--gold-dark);
+    margin-bottom: 8px;
+  }
+
+  .timeline-text {
+    font-size: 0.9rem;
+    line-height: 1.7;
+    color: var(--brown-light);
+    font-weight: 300;
+  }
+
+  .timeline-dot {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 16px;
+    height: 16px;
+    background: var(--gold);
+    border-radius: 50%;
+    border: 3px solid var(--cream);
+    z-index: 2;
+  }
+
+  .timeline-dot::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 30px;
+    height: 30px;
+    border: 1px solid var(--gold);
+    border-radius: 50%;
+    opacity: 0.4;
+  }
+
+  /* ===== PRODUCTS ===== */
+  .products {
+    background: var(--chocolate);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .products::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background:
+      radial-gradient(circle at 10% 20%, rgba(201, 168, 76, 0.05) 0%, transparent 50%),
+      radial-gradient(circle at 90% 80%, rgba(201, 168, 76, 0.05) 0%, transparent 50%);
+  }
+
+  .products .section-title {
+    color: var(--cream);
+  }
+
+  .products .section-subtitle {
+    color: rgba(255, 248, 240, 0.6);
+  }
+
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 2;
+  }
+
+  .product-card {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(201, 168, 76, 0.15);
+    padding: 0;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.4s ease;
+    cursor: pointer;
+  }
+
+  .product-card:hover {
+    border-color: rgba(201, 168, 76, 0.4);
+    transform: translateY(-5px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+  }
+
+  .product-image {
+    height: 250px;
+    position: relative;
+    overflow: hidden;
+    background: #1a1a1a;
+  }
+
+  .product-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+  }
+
+  .product-card:hover .product-image img {
+    transform: scale(1.08);
+  }
+
+  .product-image::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(to bottom, transparent 50%, rgba(44, 24, 16, 0.9));
+  }
+
+  .product-info {
+    padding: 25px;
+    position: relative;
+  }
+
+  .product-tag {
+    display: inline-block;
+    font-size: 0.65rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold);
+    border: 1px solid rgba(201, 168, 76, 0.3);
+    padding: 4px 12px;
+    margin-bottom: 12px;
+  }
+
+  .product-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    color: var(--cream);
+    margin-bottom: 10px;
+    font-weight: 700;
+  }
+
+  .product-desc {
+    font-size: 0.85rem;
+    color: rgba(255, 248, 240, 0.5);
+    line-height: 1.7;
+    font-weight: 300;
+  }
+
+  .product-price {
+    margin-top: 15px;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    color: var(--gold);
+    font-weight: 700;
+  }
+
+  /* ===== FEATURES ===== */
+  .features {
+    background: var(--cream);
+  }
+
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 40px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .feature-card {
+    text-align: center;
+    padding: 40px 30px;
+    background: var(--white);
+    border: 1px solid rgba(201, 168, 76, 0.1);
+    position: relative;
+    transition: all 0.4s;
+  }
+
+  .feature-card:hover {
+    border-color: var(--gold);
+    box-shadow: 0 15px 40px rgba(62, 39, 35, 0.08);
+    transform: translateY(-5px);
+  }
+
+  .feature-icon {
+    font-size: 3rem;
+    margin-bottom: 20px;
+    display: block;
+  }
+
+  .feature-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    color: var(--brown);
+    margin-bottom: 12px;
+    font-weight: 700;
+  }
+
+  .feature-text {
+    font-size: 0.85rem;
+    color: var(--brown-light);
+    line-height: 1.8;
+    font-weight: 300;
+  }
+
+  .feature-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 2px;
+    background: var(--gold);
+    transition: width 0.4s;
+  }
+
+  .feature-card:hover::after {
+    width: 60px;
+  }
+
+  /* ===== QUOTE / ATMOSPHERE ===== */
+  .atmosphere {
+    background:
+      linear-gradient(135deg, var(--brown) 0%, var(--chocolate) 100%);
+    padding: 80px 40px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .atmosphere::before {
+    content: '"';
+    position: absolute;
+    top: -20px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: 'Playfair Display', serif;
+    font-size: 15rem;
+    color: rgba(201, 168, 76, 0.06);
+    line-height: 1;
+  }
+
+  .atmosphere blockquote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.5rem, 3vw, 2.5rem);
+    color: var(--cream);
+    font-style: italic;
+    font-weight: 300;
+    max-width: 800px;
+    margin: 0 auto 30px;
+    line-height: 1.5;
+    position: relative;
+    z-index: 2;
+  }
+
+  .atmosphere cite {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.85rem;
+    color: var(--gold);
+    font-style: normal;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+
+  /* ===== SPECIALTIES ===== */
+  .specialties {
+    background: var(--pink);
+  }
+
+  .specialties-showcase {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .specialty-item {
+    padding: 50px 40px;
+    text-align: center;
+    border: 1px solid rgba(201, 168, 76, 0.15);
+    position: relative;
+    overflow: hidden;
+    transition: all 0.4s;
+    background: var(--white);
+  }
+
+  .specialty-item:hover {
+    background: var(--chocolate);
+  }
+
+  .specialty-item:hover .specialty-emoji {
+    transform: scale(1.2);
+  }
+
+  .specialty-item:hover .specialty-name,
+  .specialty-item:hover .specialty-desc {
+    color: var(--cream);
+  }
+
+  .specialty-emoji {
+    font-size: 4rem;
+    display: block;
+    margin-bottom: 20px;
+    transition: transform 0.4s;
+  }
+
+  .specialty-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    color: var(--brown);
+    margin-bottom: 10px;
+    font-weight: 700;
+    transition: color 0.4s;
+  }
+
+  .specialty-desc {
+    font-size: 0.85rem;
+    color: var(--brown-light);
+    line-height: 1.7;
+    font-weight: 300;
+    transition: color 0.4s;
+  }
+
+  /* ===== CONTACTS ===== */
+  .contacts {
+    background: var(--cream);
+  }
+
+  .contacts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 40px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .contact-card {
+    background: var(--white);
+    border: 1px solid rgba(201, 168, 76, 0.15);
+    padding: 40px 35px;
+    text-align: center;
+    transition: all 0.3s;
+  }
+
+  .contact-card:hover {
+    border-color: var(--gold);
+    box-shadow: 0 10px 30px rgba(62, 39, 35, 0.08);
+  }
+
+  .contact-icon {
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+    display: block;
+  }
+
+  .contact-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    color: var(--brown);
+    margin-bottom: 15px;
+    font-weight: 700;
+  }
+
+  .contact-info {
+    font-size: 0.9rem;
+    color: var(--brown-light);
+    line-height: 1.8;
+    font-weight: 300;
+  }
+
+  .contact-info strong {
+    color: var(--brown);
+    font-weight: 600;
+  }
+
+  /* ===== FOOTER ===== */
+  footer {
+    background: var(--chocolate);
+    padding: 60px 40px 30px;
+    text-align: center;
+  }
+
+  .footer-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    color: var(--gold);
+    font-weight: 700;
+    letter-spacing: 3px;
+    margin-bottom: 15px;
+  }
+
+  .footer-tagline {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem;
+    color: rgba(255, 248, 240, 0.5);
+    font-style: italic;
+    margin-bottom: 30px;
+  }
+
+  .footer-links {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+    margin-bottom: 30px;
+  }
+
+  .footer-links a {
+    color: rgba(255, 248, 240, 0.6);
+    text-decoration: none;
+    font-size: 0.8rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: color 0.3s;
+  }
+
+  .footer-links a:hover {
+    color: var(--gold);
+  }
+
+  .footer-divider {
+    width: 60px;
+    height: 1px;
+    background: var(--gold);
+    margin: 30px auto;
+    opacity: 0.4;
+  }
+
+  .footer-copy {
+    font-size: 0.75rem;
+    color: rgba(255, 248, 240, 0.3);
+    letter-spacing: 1px;
+  }
+
+  /* ===== ANIMATIONS ===== */
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes fadeInDown {
+    from {
+      opacity: 0;
+      transform: translateY(-20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 900px) {
+    nav {
+      padding: 0 20px;
+    }
+
+    .nav-links {
+      gap: 15px;
+    }
+
+    .nav-links a {
+      font-size: 0.7rem;
+      letter-spacing: 1px;
+    }
+
+    section {
+      padding: 70px 20px;
+    }
+
+    .about-grid {
+      grid-template-columns: 1fr;
+      gap: 40px;
+    }
+
+    .about-image {
+      height: 350px;
+    }
+
+    .timeline::before {
+      left: 20px;
+    }
+
+    .timeline-item,
+    .timeline-item:nth-child(even) {
+      flex-direction: row;
+      padding-left: 50px;
+    }
+
+    .timeline-content {
+      width: 100%;
+    }
+
+    .timeline-dot {
+      left: 20px;
+    }
+
+    .specialties-showcase {
+      grid-template-columns: 1fr;
+    }
+
+    .hero-buttons {
+      flex-direction: column;
+      align-items: center;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .nav-logo {
+      font-size: 1rem;
+    }
+
+    .nav-links {
+      display: none;
+    }
+
+    .about-stats {
+      grid-template-columns: 1fr;
+      gap: 15px;
+    }
+
+    .features-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .products-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  /* ===== SCROLLBAR ===== */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--cream);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--gold);
+    border-radius: 4px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--gold-dark);
+  }
+
+  /* ===== DECORATIVE ELEMENTS ===== */
+  .ornament {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    margin: 40px 0;
+  }
+
+  .ornament-line {
+    width: 60px;
+    height: 1px;
+    background: var(--gold);
+    opacity: 0.5;
+  }
+
+  .ornament-diamond {
+    width: 8px;
+    height: 8px;
+    border: 1px solid var(--gold);
+    transform: rotate(45deg);
+    opacity: 0.6;
+  }
+
+  /* ===== MARQUEE ===== */
+  .marquee-section {
+    background: var(--gold);
+    padding: 15px 0;
+    overflow: hidden;
+  }
+
+  .marquee-track {
+    display: flex;
+    animation: marquee 20s linear infinite;
+    width: max-content;
+  }
+
+  .marquee-item {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    color: var(--chocolate);
+    white-space: nowrap;
+    padding: 0 40px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  .marquee-item .dot {
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    background: var(--chocolate);
+    border-radius: 50%;
+    margin: 0 20px;
+    vertical-align: middle;
+    opacity: 0.4;
+  }
+
+  @keyframes marquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<nav>
+  <div class="nav-logo">Север<span>-Метрополь</span></div>
+  <ul class="nav-links">
+    <li><a href="#about">История</a></li>
+    <li><a href="#timeline">Хронология</a></li>
+    <li><a href="#products">Десерты</a></li>
+    <li><a href="#features">Традиции</a></li>
+    <li><a href="#contacts">Контакты</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-particles">
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-badge">Санкт-Петербург · С 1930-х годов</div>
+    <h1 class="hero-title">
+      Север<span class="accent">-Метрополь</span>
+    </h1>
+    <p class="hero-subtitle">Легендарные кондитерские Петербурга</p>
+    <p class="hero-desc">
+      Почти столетие мы создаём десерты, в которых живёт душа Петербурга.
+      Каждое пирожное — это история, рассказанная руками мастеров-кондитеров.
+    </p>
+    <div class="hero-buttons">
+      <a href="#products" class="btn-primary">Наши десерты</a>
+      <a href="#about" class="btn-outline">Наша история</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <div class="hero-scroll-line"></div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-section">
+  <div class="marquee-track">
+    <span class="marquee-item">Картошка <span class="dot"></span> Ленинградское <span class="dot"></span> По-киевски <span class="dot"></span> Север <span class="dot"></span> Муравейник <span class="dot"></span> Птичье молоко <span class="dot"></span> Наполеон <span class="dot"></span> Эклеры <span class="dot"></span> Медовик <span class="dot"></span></span>
+    <span class="marquee-item">Картошка <span class="dot"></span> Ленинградское <span class="dot"></span> По-киевски <span class="dot"></span> Север <span class="dot"></span> Муравейник <span class="dot"></span> Птичье молоко <span class="dot"></span> Наполеон <span class="dot"></span> Эклеры <span class="dot"></span> Медовик <span class="dot"></span></span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="section-label">О нас</div>
+  <h2 class="section-title">Вкус, проверенный <span class="accent">временем</span></h2>
+  <div class="decorative-line"></div>
+  <p class="section-subtitle">
+    Более 90 лет кондитерские «Север-Метрополь» хранят верность рецептурам,
+    которые поколения петербуржцев считают эталоном вкуса.
+  </p>
+
+  <div class="about-grid">
+    <div class="about-image">
+      <div class="about-image-frame"></div>
+      <div class="about-image-overlay">
+        <div class="about-image-text">
+          1930-е
+          <small>Год основания традиций</small>
+        </div>
+      </div>
+    </div>
+    <div class="about-text">
+      <h3>Наследие <span class="accent">ленинградской</span> кондитерской школы</h3>
+      <p>
+        Кондитерские «Север» — одна из старейших и наиболее уважаемых сетей
+        Петербурга. Их история уходит корнями в 1930-е годы, когда в Ленинграде
+        были заложены основы уникальной кондитерской традиции, сочетающей
+        лучшие рецептуры русской и европейской школ кондитерского искусства.
+      </p>
+      <p>
+        Сегодня «Север-Метрополь» бережно хранит и развивает эти традиции.
+        Каждое пирожное создаётся вручную по оригинальным рецептурам,
+        с использованием натуральных ингредиентов — настоящего сливочного масла,
+        натурального какао, свежих сливок и фермерских яиц.
+      </p>
+      <p>
+        Наши мастера — потомственные кондитеры, которые переняли секреты
+        мастерства от своих наставников, сохраняя аутентичность вкуса
+        и высочайшее качество каждого десерта.
+      </p>
+      <div class="about-stats">
+        <div class="stat-item">
+          <div class="stat-number">>90</div>
+          <div class="stat-label">Лет традиций</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">>50</div>
+          <div class="stat-label">Видов десертов</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">100%</div>
+          <div class="stat-label">Натуральность</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TIMELINE -->
+<section class="timeline-section" id="timeline">
+  <div class="section-label">Хронология</div>
+  <h2 class="section-title">Путь сквозь <span class="accent">эпохи</span></h2>
+  <div class="decorative-line"></div>
+  <p class="section-subtitle">
+    Каждый этап нашей истории — это история самого Петербурга
+  </p>
+
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="timeline-content">
+        <div class="timeline-year">1930-е</div>
+        <div class="timeline-text">
+          Основание кондитерских «Север» в Ленинграде. Мастера-кондитеры
+          создают уникальные рецептуры, ставшие легендарными: «Картошка»,
+          «Ленинградское», «По-киевски».
+        </div>
+      </div>
+      <div class="timeline-dot"></div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-content">
+        <div class="timeline-year">1950–60-е</div>
+        <div class="timeline-text">
+          Расцвет кондитерского искусства. «Север» становится символом
+          петербургской культуры — сюда приходят за подарками к празднику,
+          за вкусным чаепитием, за особым настроением.
+        </div>
+      </div>
+      <div class="timeline-dot"></div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-content">
+        <div class="timeline-year">1990-е</div>
+        <div class="timeline-text">
+          Непростое время, но традиции не прерваны. Кондитерские сохраняют
+          верность оригинальным рецептурам, несмотря на все изменения эпохи.
+          Рождение бренда «Север-Метрополь».
+        </div>
+      </div>
+      <div class="timeline-dot"></div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-content">
+        <div class="timeline-year">2000-е</div>
+        <div class="timeline-text">
+          Обновление и развитие. Сеть кафе-кондитерских расширяется,
+          сохраняя при этом аутентичный дух и ручное производство.
+          Новое поколение мастеров перенимает секреты мастерства.
+        </div>
+      </div>
+      <div class="timeline-dot"></div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-content">
+        <div class="timeline-year">Сегодня</div>
+        <div class="timeline-text">
+          «Север-Метрополь» — живой памятник петербургской кондитерской культуры.
+          Легендарные десерты по оригинальным рецептам, натуральные ингредиенты
+          и неповторимая атмосфера настоящего Петербурга.
+        </div>
+      </div>
+      <div class="timeline-dot"></div>
+    </div>
+  </div>
+</section>
+
+<!-- QUOTE -->
+<section class="atmosphere">
+  <blockquote>
+    «Север-Метрополь» — это не просто кондитерская. Это место,
+    где время замедляется, а вкус возвращает в детство.
+  </blockquote>
+  <cite>— Философия бренда</cite>
+</section>
+
+<!-- PRODUCTS -->
+<section class="products" id="products">
+  <div class="section-label">Каталог</div>
+  <h2 class="section-title">Легендарные <span class="accent" style="color: var(--gold-light);">десерты</span></h2>
+  <div class="decorative-line"></div>
+  <p class="section-subtitle">
+    Каждое пирожное — произведение искусства, созданное по рецептам,
+    которые петербуржцы любят уже почти сто лет
+  </p>
+
+  <div class="products-grid">
+    <div class="product-card">
+      <div class="product-image">
+        <img src="img/КартинкаКартошка.jpg">" alt="Пирожное Картошка">
+      </div>
+      <div class="product-info">
+        <div class="product-tag">Легенда</div>
+        <div class="product-name">Пирожное «Картошка»</div>
+        <div class="product-desc">
+          Визитная карточка «Севера». Бисквитная крошка, сливочное масло,
+          какао — простой и гениальный вкус, знакомый каждому петербуржцу.
+        </div>
+        <div class="product-price">от 85 ₽</div>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-image">
+        <img src="img/КартинкаЛенинградское.jpg" alt="Ленинградское">
+      </div>
+      <div class="product-info">
+        <div class="product-tag">Классика</div>
+        <div class="product-name">«Ленинградское»</div>
+        <div class="product-desc">
+          Воздушный бисквит, нежный крем из сливочного масла и сгущённого
+          молока, украшенный шоколадной глазурью. Символ города на Неве.
+        </div>
+        <div class="product-price">от 120 ₽</div>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-image">
+        <img src="img/КартинкаПокиевки.jpg" alt="По-киевски">
+      </div>
+      <div class="product-info">
+        <div class="product-tag">Фирменное</div>
+        <div class="product-name">«По-киевски»</div>
+        <div class="product-desc">
+          Хрустящее безе с орехами, сливочный крем и тончайший слой
+          шоколада. Изысканный десерт для настоящих ценителей.
+        </div>
+        <div class="product-price">от 130 ₽</div>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-image">
+        <img src="img/КартинкаМедовик.jpg" alt="Медовик">
+      </div>
+      <div class="product-info">
+        <div class="product-tag">Торты</div>
+        <div class="product-name">«Медовик»</div>
+        <div class="product-desc">
+          Тончайшие медовые коржи, пропитанные нежным сметанным кремом.
+          Рецепт, передающийся от мастера к мастеру десятилетиями.
+        </div>
+        <div class="product-price">от 1 200 ₽</div>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-image">
+        <img src="img/КартинкаЭклеры.jpg" alt="Эклеры">
+      </div>
+      <div class="product-info">
+        <div class="product-tag">Выпечка</div>
+        <div class="product-name">Эклеры</div>
+        <div class="product-desc">
+          Заварное тесто, нежный заварной или сливочный крем, шоколадная
+          глазурь. Классика французской кондитерской в петербургском прочтении.
+        </div>
+        <div class="product-price">от 95 ₽</div>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-image">
+        <img src="img/КартинкаМуравейник.jpg" alt="Муравейник">
+      </div>
+      <div class="product-info">
+        <div class="product-tag">Авторское</div>
+        <div class="product-name">«Муравейник»</div>
+        <div class="product-desc">
+          Хрустящие кусочки теста, сгущённое масло, сгущённое молоко —
+          десерт, который тает во рту и переносит в уютные советские времена.
+        </div>
+        <div class="product-price">от 150 ₽</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features" id="features">
+  <div class="section-label">Наши принципы</div>
+  <h2 class="section-title">Почему <span class="accent">нас</span> любят</h2>
+  <div class="decorative-line"></div>
+  <p class="section-subtitle">
+    Четыре столпа, на которых стоит репутация «Север-Метрополь»
+  </p>
+
+  <div class="features-grid">
+    <div class="feature-card">
+      <span class="feature-icon">🤲</span>
+      <div class="feature-title">Ручная работа</div>
+      <div class="feature-text">
+        Каждое пирожное создаётся вручную нашими мастерами.
+        Никаких конвейеров — только руки, вложенные в каждый десерт.
+      </div>
+    </div>
+
+    <div class="feature-card">
+      <span class="feature-icon">🌾</span>
+      <div class="feature-title">Натуральные ингредиенты</div>
+      <div class="feature-text">
+        Настоящее сливочное масло, натуральное какао, свежие сливки,
+        фермерские яйца. Мы не используем маргарин и заменители.
+      </div>
+    </div>
+
+    <div class="feature-card">
+      <span class="feature-icon">📜</span>
+      <div class="feature-title">Оригинальные рецептуры</div>
+      <div class="feature-text">
+        Рецепты 1930-х годов бережно сохранены и передаются
+        от поколения к поколению мастеров-кондитеров.
+      </div>
+    </div>
+
+    <div class="feature-card">
+      <span class="feature-icon">🏛️</span>
+      <div class="feature-title">Дух Петербурга</div>
+      <div class="feature-text">
+        Наши кондитерские — это атмосфера старого Петербурга:
+        уют, элегантность и тот самый особый вкус города на Неве.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SPECIALTIES -->
+<section class="specialties">
+  <div class="section-label">Специализация</div>
+  <h2 class="section-title">Что мы <span class="accent">создаём</span></h2>
+  <div class="decorative-line"></div>
+  <p class="section-subtitle">
+    От легендарных пирожных до авторских тортов на заказ
+  </p>
+
+  <div class="specialties-showcase">
+    <div class="specialty-item">
+      <span class="specialty-emoji">🎂</span>
+      <div class="specialty-name">Авторские торты</div>
+      <div class="specialty-desc">
+        Торты на заказ по индивидуальным эскизам.
+        Классические и современные рецептуры для ваших особых моментов.
+      </div>
+    </div>
+    <div class="specialty-item">
+      <span class="specialty-emoji">🥐</span>
+      <div class="specialty-name">Свежая выпечка</div>
+      <div class="specialty-desc">
+        Круассаны, слойки, булочки — свежая выпечка каждое утро.
+        Аромат, который встречает вас у двери.
+      </div>
+    </div>
+    <div class="specialty-item">
+      <span class="specialty-emoji">☕</span>
+      <div class="specialty-name">Кафе-кондитерская</div>
+      <div class="specialty-desc">
+        Уютные залы для чаепития, встреч и тихого отдыха.
+        Идеальное место для отдыха в сердце Петербурга.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTS -->
+<section class="contacts" id="contacts">
+  <div class="section-label">Контакты</div>
+  <h2 class="section-title">Приходите в <span class="accent">гости</span></h2>
+  <div class="decorative-line"></div>
+  <p class="section-subtitle">
+    Ждём вас в наших кафе-кондитерских — за вкусом, проверенным временем
+  </p>
+
+  <div class="contacts-grid">
+    <div class="contact-card">
+      <span class="contact-icon">📍</span>
+      <div class="contact-title">Наши адреса</div>
+      <div class="contact-info">
+        <strong>Санкт-Петербург</strong><br>
+        Сеть кафе-кондитерских «Север-Метрополь»<br>
+        Несколько точек в центре города<br>
+        и в различных районах Петербурга
+      </div>
+    </div>
+
+    <div class="contact-card">
+      <span class="contact-icon">🕐</span>
+      <div class="contact-title">Время работы</div>
+      <div class="contact-info">
+        <strong>Ежедневно</strong><br>
+        8:00 — 22:00<br>
+        Свежая выпечка — каждое утро<br>
+        Без перерывов и выходных
+      </div>
+    </div>
+
+    <div class="contact-card">
+      <span class="contact-icon">📞</span>
+      <div class="contact-title">Связаться с нами</div>
+      <div class="contact-info">
+        <strong>Телефон:</strong> +7 (812) 123-45-67<br>
+        <strong>Email:</strong> info@sever-metropol.ru<br>
+        <strong>Заказ тортов:</strong> по телефону<br>
+        или в любой кондитерской
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">СЕВЕР-МЕТРОПОЛЬ</div>
+  <div class="footer-tagline">Легендарные кондитерские Санкт-Петербурга с 1930-х годов</div>
+  <div class="footer-links">
+    <a href="#home">Главная</a>
+    <a href="#about">История</a>
+    <a href="#products">Десерты</a>
+    <a href="#features">Традиции</a>
+    <a href="#contacts">Контакты</a>
+  </div>
+  <div class="footer-divider"></div>
+  <div class="footer-copy">
+    © 2026 Север-Метрополь. Все права защищены. Санкт-Петербург.
+  </div>
+</footer>
+
+</body>
+</html>
